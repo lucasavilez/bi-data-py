@@ -57,3 +57,38 @@ Build a hands-on, end-to-end analytics project and a public portfolio site that 
 | 7 | optional | Small scikit-learn use |
 
 The portfolio site gets a minimal deployed skeleton in week 3-4, then one new case study published per phase. Phase 3 is the main risk, so its time is protected first.
+
+## Python libraries by phase
+
+- **Phases 0-1:** Python basics, virtual environments, and `pandas` plus `SQLAlchemy` for reading query results into DataFrames.
+- **Phase 2:** `requests` (API source), `SQLAlchemy` (loading), `pandas`, and `Faker` plus `NumPy` for the synthetic source.
+- **Phase 4:** `pandas` in depth, `NumPy`, `Matplotlib`, `Seaborn` and `Plotly`.
+- **Phase 7 (optional):** `scikit-learn`.
+
+## Repository structure
+
+Folders are created only when their phase starts, so the repo never holds empty scaffolding.
+
+```
+bi-data-py/
+├── README.md, CONTEXT.md, CLAUDE.md
+├── docs/                 # PROJECT.md, adr/, agents/
+├── projects/
+│   └── olist-warehouse/  # flagship: ingestion/, sql/, dbt/, powerbi/, README.md
+├── case-studies/
+│   ├── sql-<topic>/
+│   └── python-<topic>/
+└── site/                 # Astro portfolio
+```
+
+Each case study and the flagship has its own README, which is the written narrative the site renders.
+
+## Definition of done per phase
+
+A phase is finished when it produces something a recruiter could see:
+
+1. Working code or models, committed.
+2. A written README or case-study section (context, approach, findings).
+3. A short "what I learned" note, in my own words, reviewed by Claude as a check on understanding.
+
+Milestones: Phase 1 ends with the published SQL case study, Phase 3 with a passing `dbt build`, and Phase 5 with the Power BI screenshots and video.
