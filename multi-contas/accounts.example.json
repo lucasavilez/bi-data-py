@@ -1,9 +1,9 @@
 {
   "url": "https://valoridle.com.br",
   "accounts": [
-    { "name": "Conta 1", "email": "conta1@exemplo.com", "password": "senha1" },
-    { "name": "Conta 2", "email": "conta2@exemplo.com", "password": "senha2" },
-    { "name": "Conta 3", "email": "", "password": "" },
-    { "name": "Conta 4", "email": "", "password": "" }
+    { "name": "Conta 1" },
+    { "name": "Conta 2" },
+    { "name": "Conta 3" },
+    { "name": "Conta 4" }
   ]
 }

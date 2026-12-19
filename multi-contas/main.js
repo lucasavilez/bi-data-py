@@ -9,6 +9,7 @@ const cfgPath = ['accounts.json', 'accounts.example.json']
 const config = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const URL = config.url || 'https://valoridle.com.br';
 
+const CHROME_UA = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
 let win, toolbar;
 let views = [];
 let mode = 'grid'; // grid | side | single
@@ -41,10 +42,18 @@ function createViews() {
       webPreferences: { partition: `persist:conta${i + 1}` }, // sessão isolada e salva
     });
     const wc = view.webContents;
-    wc.setWindowOpenHandler(({ url }) => { wc.loadURL(url); return { action: 'deny' }; });
+    // Google bloqueia login em "Electron": usa o user-agent de um Chrome normal.
+    wc.setUserAgent(CHROME_UA);
+    // Popup do "Entrar com Google" abre como janela filha (mesma sessão da conta).
+    wc.setWindowOpenHandler(() => ({
+      action: 'allow',
+      overrideBrowserWindowOptions: { width: 520, height: 720, autoHideMenuBar: true },
+    }));
+    wc.on('did-create-window', (child) => child.webContents.setUserAgent(CHROME_UA));
     let attempts = 0;
     const tryLogin = async () => {
       if (!acc.email || !acc.password || attempts >= 3) return;
+      if (!wc.getURL().includes('valoridle')) return;
       try {
         const r = await wc.executeJavaScript(autoLoginScript(acc.email, acc.password));
         if (r === 'enviado') attempts++;
