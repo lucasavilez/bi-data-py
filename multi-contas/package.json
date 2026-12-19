@@ -1,8 +1,0 @@
-{
-  "name": "multi-contas",
-  "version": "1.0.0",
-  "description": "Várias contas do valoridle.com.br em uma só janela",
-  "main": "main.js",
-  "scripts": { "start": "electron ." },
-  "devDependencies": { "electron": "^33.0.0" }
-}
